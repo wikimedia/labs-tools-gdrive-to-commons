@@ -1,138 +1,111 @@
-{% extends 'base/base.html' %} {% load static %} {% block body %}
-
+{% extends 'base/base.html' %} {% load static %} {% block title %}GDrive to Commons Uploader{% endblock %} {% block body %}
 <div class="container">
-  <div class="row">
-    <div class="col-sm-12 col-md-12 col-lg-10 mx-auto">
-      <div class="card card-signin my-5">
-        <div class="card-body">
-          <div class="logo-row col-xs-12">
-            <div class="col-xs-4">
-              <img
-                src="{% static 'svg/Google_Drive_Logo.svg' %}"
-                width="100px"
-              />
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-9">
+      <div class="card app-card my-4 my-md-5">
+        <div class="card-body p-4 p-md-5">
+          <div class="logo-row mb-4">
+            <img
+              src="{% static 'svg/Google_Drive_Logo.svg' %}"
+              width="96"
+              height="96"
+              alt="Google Drive"
+            />
+            <i class="fas fa-arrow-right fa-2x text-muted mx-3" aria-hidden="true"></i>
+            <img
+              src="{% static 'svg/Commons-logo.svg' %}"
+              height="96"
+              alt="Wikimedia Commons"
+            />
+          </div>
+
+          <h1 class="h4 text-center fw-semibold mb-2">
+            Upload your photos from Google Drive to Wikimedia Commons
+          </h1>
+          <p class="text-center text-muted mb-4">
+            A simple uploader for freely licensed images from your Google Drive.
+          </p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+              <div class="card home-card h-100">
+                <div class="card-body">
+                  <div class="step-icon"><i class="fas fa-sign-in-alt" aria-hidden="true"></i></div>
+                  <div class="card-step">1</div>
+                  <p class="card-text mb-0">Login to Wikimedia Commons</p>
+                </div>
+              </div>
             </div>
-            <div class="col-xs-4">
-              <i class="fas fa-caret-right"></i>
+            <div class="col-12 col-md-4">
+              <div class="card home-card h-100">
+                <div class="card-body">
+                  <div class="step-icon"><i class="fas fa-images" aria-hidden="true"></i></div>
+                  <div class="card-step">2</div>
+                  <p class="card-text mb-0">Pick photos from your Google Drive</p>
+                </div>
+              </div>
             </div>
-            <div class="col-xs-4">
-              <img src="{% static 'svg/Commons-logo.svg' %}" height="100px" />
+            <div class="col-12 col-md-4">
+              <div class="card home-card h-100">
+                <div class="card-body">
+                  <div class="step-icon"><i class="fas fa-upload" aria-hidden="true"></i></div>
+                  <div class="card-step">3</div>
+                  <p class="card-text mb-0">Upload to Wikimedia Commons</p>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="col-xs-12">
-            <h5 class="app-desc text-center">
-              Upload your photos from Google Drive to Wikimedia Commons!
-            </h5>
+          <div class="text-center mb-4">
+            <span class="stat-pill">
+              <strong>{{ count|default:0 }}</strong> images uploaded using GDrive to Commons
+            </span>
           </div>
 
-          <div class="col-xs-12">
-            <div class="row">
-              <div class="col-lg-4 col-xs-12">
-                <div class="card home-card">
-                  <div class="card-body">
-                    <i class="fas fa-sign-in-alt"></i>
-                    <div><span class="card-step">1</span></div>
-                    <p class="card-text">Login to Wikimedia Commons</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4 col-xs-12">
-                <div class="card home-card">
-                  <div class="card-body">
-                    <i class="fas fa-images"></i>
-                    <div><span class="card-step">2</span></div>
-                    <p class="card-text">Pick photos from your Google Drive</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4 col-xs-12">
-                <div class="card home-card">
-                  <div class="card-body">
-                    <i class="fas fa-upload"></i>
-                    <div><span class="card-step">3</span></div>
-                    <p class="card-text">Upload to Wikimedia Commons</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-xs-12">
-            <p style="text-align: center">
-              A total of <span style="font-weight: bold"> {{ count }}</span>
-              images have been uploaded using GDrive to Commons!
+          <div class="agreement-content mb-4">
+            <h2 class="h6 fw-semibold mb-3">Data Collection / Terms of Use</h2>
+            <p>
+              By using this project, you agree that any private information you
+              give to this project may be made publicly available and not be
+              treated as confidential.
+            </p>
+            <p class="mb-0">
+              By using this project, you agree that the volunteer administrators
+              of this project will have access to any data you submit. This can
+              include your <strong>IP address</strong>, your
+              <strong>username</strong> for accounts created in Cloud Services,
+              and any other information that you send. The volunteer
+              administrators are bound by the Wikimedia Cloud Services Terms of
+              Use and are not allowed to share this information or use it in a
+              non-approved way.
+            </p>
+            <p class="mb-0 mt-2">
+              Since access to this information is fundamental to the operation
+              of Wikimedia Cloud Services, these terms expressly override the
+              Wikimedia Foundation's Privacy Policy as it relates to the use and
+              access of your personal information. The information collected by
+              this application is listed in our
+              <a href="{% url 'privacy_policy' %}">Privacy Policy</a>.
             </p>
           </div>
 
-          <div class="col-xs-12">
-            <div class="agreement-content">
-              <h4>Data Collection / Terms of Use</h4>
-              <p>
-                By using this project, you agree that any private information
-                you give to this project may be made publicly available and not
-                be treated as confidential.
-              </p>
-              <hr />
-              <p class="mb-0"></p>
-              <p>
-                By using this project, you agree that the volunteer
-                administrators of this project will have access to any data you
-                submit. This can include your <b>IP address</b>, your
-                <b>username</b> for accounts created in Cloud Services services,
-                and any other information that you send. The volunteer
-                administrators of this project are bound by the Wikimedia Cloud
-                Services Terms of Use, and are not allowed to share this
-                information or use it in any non-approved way.
-              </p>
-              <p>
-                Since access to this information is fundamental to the operation
-                of Wikimedia Cloud Services, these terms regarding use of your
-                data expressly override the Wikimedia Foundation's Privacy
-                Policy as it relates to the use and access of your personal
-                information.
-              </p>
-              <p>
-                The actual information collected by this application is listed
-                in our
-                <!-- prettier-ignore -->
-                <a href="{% url 'privacy_policy' %}">Privacy Policy</a>.
-              </p>
+          <form action="{% url 'upload_page' %}" method="get" class="agreement-form">
+            <div class="form-check mb-3">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="customControlInline"
+                required
+              />
+              <label class="form-check-label" for="customControlInline">
+                I've read and accept the
+                <a href="{% url 'privacy_policy' %}">Privacy Policy</a>
+              </label>
             </div>
-          </div>
-
-          <div class="col-xs-12">
-            <div class="col-xs-12 col-md-6 offset-md-3">
-              <form
-                class="form-inline agreement-form"
-                action='{% url "upload_page" %}'
-                method="get"
-              >
-                <div class="custom-control custom-checkbox m-1 mr-sm-2">
-                  <input
-                    type="checkbox"
-                    class="custom-control-input"
-                    id="customControlInline"
-                    required
-                  />
-                  <label class="custom-control-label" for="customControlInline">
-                    <!-- prettier-ignore -->
-                    <span>I've read and accept the
-                      <a href="{% url 'privacy_policy' %}">
-                        Privacy Policy
-                      </a></span></label
-                  >
-                </div>
-                <button
-                  class="btn btn-lg btn-primary btn-block text-uppercase"
-                  type="submit"
-                  role="button"
-                  style="margin-top: 2%"
-                >
-                  Start uploading<i class="fas fa-caret-right fa-1x"></i>
-                </button>
-              </form>
-            </div>
-          </div>
+            <button class="btn btn-primary btn-lg w-100" type="submit">
+              Start uploading <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+            </button>
+          </form>
         </div>
       </div>
     </div>

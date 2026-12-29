@@ -1,163 +1,204 @@
-root {
-  --input-padding-x: 1.5rem;
-  --input-padding-y: 0.75rem;
+:root {
+  --app-primary: #3366cc;
+  --app-primary-dark: #254a99;
+  --app-bg: #f4f6fb;
+  --app-border: rgba(15, 23, 42, 0.1);
 }
 
 body {
-  background: #007bff;
-  background: linear-gradient(to right, #0062e6, #33aeff);
+  background: var(--app-bg);
+  color: #1f2937;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-.home-card {
-  border: none;
-  text-align: center;
+a {
+  color: var(--app-primary);
 }
 
-.home-card .fas {
-  font-size: 60px;
-  color: #007bff;
+a:hover {
+  color: var(--app-primary-dark);
 }
 
-.home-card .card-step {
-  margin-bottom: 0.5rem;
-  margin-top: 2rem;
-  height: 45px;
-  width: 45px;
-  border: 1px solid rgba(0, 0, 0, 0.125);
-  background-color: rgba(0, 0, 0, 0.03);
-  border-radius: 50%;
-  display: inline-block;
-  color: dimgrey;
-  line-height: 40px;
-  font-weight: 700;
+.footer {
+  background: #fff;
+  border-top: 1px solid var(--app-border);
 }
 
-.home-card p {
-  font-size: 1.1em;
-}
-
-.agreement-content {
-  padding: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.125);
-  background-color: rgba(0, 0, 0, 0.03);
-  border-radius: 10px;
-}
-
-.agreement-content h4 {
-  text-align: center;
-  margin-bottom: 1.1rem;
-}
-
-.agreement-form {
-  margin: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.card-signin {
+.app-card {
   border: 0;
-  border-radius: 1rem;
-  box-shadow: 0 0.5rem 1rem 0 rgba(0, 0, 0, 0.1);
-}
-
-.card-signin .card-title {
-  margin-bottom: 2rem;
-  font-weight: 300;
-  font-size: 1.5rem;
-}
-
-.card-signin .card-body {
-  padding: 2rem;
-}
-
-.form-signin {
-  width: 100%;
-}
-
-.btn-primary {
-  font-size: 80%;
-  border-radius: 5rem;
-  letter-spacing: 0.1rem;
-  font-weight: bold;
-  padding: 1rem;
-  transition: all 0.2s;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.75rem 2rem rgba(15, 23, 42, 0.08);
 }
 
 .logo-row {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
-.logo-row i {
-  margin: 20px;
-}
-
-.app-desc {
-  margin-bottom: 2rem;
-  font-weight: 300;
-  font-size: 1.2rem;
-  margin: 25px;
-}
-
-.mx-auto {
-  margin-top: 60px;
-}
-
-#navbarSupportedContent {
-  justify-content: flex-end !important;
-}
-
-.bg-light {
-  background-color: white !important ;
-}
-
-/*****************************************************/
-/*                 Tabulator CSS                     */
-/*****************************************************/
-#picked-files-table .tabulator-row table{
-        vertical-align: middle;
-        border-collapse:collapse;
-    }
-
-    #picked-files-table .tabulator-row table img{
-        border:2px solid #ccc;
-    }
-
-    #picked-files-table .tabulator-row table tr td{
-         border:none;
-    }
-
-    #picked-files-table .tabulator-row table tr td:first-of-type{
-        width:60px;
-    }
-
-    #picked-files-table .tabulator-row table tr td div{
-        padding:5px 0px;
-    }
-
-
-/* Custom page CSS
--------------------------------------------------- */
-/* Not required for template or sticky footer method. */
-
-.footer-container {
-  width: auto;
-  max-width: 100%;
-  padding: 0 15px;
-}
-.footer-bottom {
+.home-card {
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
   text-align: center;
-  position: relative;
-  bottom: 0;
-  width: 100%;
-  height: 60px;
-  line-height: 60px;
+  background: #fff;
 }
 
-.footer {
-  background-color: #f5f5f5;
-  position: fixed;
-  bottom: 0;
+.home-card .step-icon .fas {
+  font-size: 2.25rem;
+  color: var(--app-primary);
+}
+
+.home-card .card-step {
+  margin: 0.75rem auto 0.5rem;
+  height: 42px;
+  width: 42px;
+  border: 1px solid var(--app-border);
+  background-color: #f8fafc;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-weight: 700;
+}
+
+.step-icon {
+  font-size: 2.5rem;
+  color: var(--app-primary);
+}
+
+.home-card .card-text {
+  font-size: 1.05rem;
+}
+
+.stat-pill {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1e3a8a;
+  font-size: 0.95rem;
+}
+
+.agreement-content {
+  padding: 1.25rem;
+  border: 1px solid var(--app-border);
+  background-color: #f8fafc;
+  border-radius: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.agreement-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.step-dot.active {
+  background: var(--app-primary);
+  color: #fff;
+}
+
+.step-line {
+  width: 48px;
+  height: 2px;
+  background: #cbd5e1;
+}
+
+.btn-primary {
+  background-color: var(--app-primary);
+  border-color: var(--app-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--app-primary-dark);
+  border-color: var(--app-primary-dark);
+}
+
+.preview-col {
+  width: 96px;
+}
+
+.staged-card {
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: #fff;
+}
+
+.staged-thumb {
+  width: 100%;
+  max-width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  border: 1px solid var(--app-border);
+  background: #f8fafc;
+}
+
+.staged-field-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.category-suggestions {
+  border: 1px solid var(--app-border);
+  border-radius: 0.5rem;
+  background: #fff;
+  max-height: 180px;
+  overflow-y: auto;
+  position: absolute;
+  z-index: 1000;
+  width: 100%;
+}
+
+.category-suggestion {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.category-suggestion:hover,
+.category-suggestion:focus {
+  background: #eef4ff;
+}
+
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.upload-progress {
+  height: 0.5rem;
 }

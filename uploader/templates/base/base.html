@@ -1,53 +1,36 @@
 {% load static %}
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="google-site-verification"
       content="c-BjYH2dvI5twBvaeMza2aX81fQFmOOMHSuSQrRy0cE"
     />
-    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-    {% block meta %} {% endblock %}
-    <link
-      rel="stylesheet"
-      href="{% static 'css/bootstrap.min.css' %}"
-      crossorigin="anonymous"
+    <meta
+      name="description"
+      content="Upload photos from Google Drive to Wikimedia Commons"
     />
+    <title>{% block title %}GDrive to Commons Uploader{% endblock %}</title>
+    {% block meta %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
     <link rel="stylesheet" href="{% static 'css/font-awesome-all.css' %}" />
     <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-    <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
-    <script
-      src="{% static 'js/popper.min.js' %}"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="{% static 'js/bootstrap.min.js' %}"
-      crossorigin="anonymous"
-    ></script>
   </head>
-  <body>
-    <!-- prettier-ignore -->
+  <body class="d-flex flex-column min-vh-100">
     {% block navigation_bar %}
-    <!-- prettier-ignore -->
     {% include 'base/navbar.html' %}
-    <!-- prettier-ignore -->
     {% endblock %}
-    <!-- prettier-ignore -->
-    <main class="container-main" role="main" style="padding-bottom: 5%">
-    <!-- prettier-ignore -->
-    {% block body %} {% endblock body %}
-    <!-- prettier-ignore -->
-</main>
-    <!-- prettier-ignore -->
-    <footer class="footer footer-bottom">
-    {% block footer %}
-
-        <!-- prettier-ignore -->
-        {% include 'base/footer.html' %}
-        <!-- prettier-ignore -->
-
-    {% endblock footer %}
-</footer>
+    <main class="flex-grow-1 py-4">
+      {% block body %}{% endblock body %}
+    </main>
+    <footer class="footer mt-auto py-3">
+      {% block footer %}
+      {% include 'base/footer.html' %}
+      {% endblock footer %}
+    </footer>
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+    {% block scripts %}{% endblock %}
   </body>
-  {% block scripts %} {% endblock %}
 </html>

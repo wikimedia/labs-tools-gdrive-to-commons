@@ -1,36 +1,54 @@
 {% load static %}
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-    <a class="navbar-brand" href="{% url 'home_page' %}">
-        <img src="{% static 'svg/gdrive_to_commons_logo.svg' %}" width="80"
-             height="30" alt="" class="d-inline-block align-top">
-        GDrive to Commons Uploader
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home_page' %}">
+      <img
+        src="{% static 'svg/gdrive_to_commons_logo.svg' %}"
+        width="72"
+        height="28"
+        alt=""
+        class="d-inline-block align-top"
+      />
+      <span class="fw-semibold">GDrive to Commons</span>
     </a>
-
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav right">
-            {% if user.is_authenticated %}
-                <li class="nav-item dropdown">
-                    <a
-                            class="nav-link dropdown-toggle"
-                            href="#"
-                            id="navbarDropdown"
-                            role="button"
-                            data-toggle="dropdown"
-                            aria-haspopup="true"
-                            aria-expanded="false"
-                    >
-                        {{ user.username }}
-                    </a>
-
-                    <div
-                            class="dropdown-menu"
-                            aria-labelledby="navbarDropdown"
-                            style="width: 80%"
-                    >
-                        <a class="dropdown-item" href="{% url 'logout' %}">Logout</a>
-                    </div>
-                </li>
-            {% endif %}
-        </ul>
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        {% if user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            id="navbarDropdown"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            {{ user.username }}
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+            <li><a class="dropdown-item" href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+        </li>
+        {% else %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'social:begin' 'mediawiki' %}">Login</a>
+        </li>
+        {% endif %}
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'privacy_policy' %}">Privacy policy</a>
+        </li>
+      </ul>
     </div>
+  </div>
 </nav>

@@ -167,16 +167,12 @@ CONTENT_SECURITY_POLICY = {
         "default-src": ("'self'", "*.google.com", "*.googleapis.com"),
         "style-src": (
             "'self'",
-            "'unsafe-inline'",
-            "code.jquery.com",
             "https://accounts.google.com/gsi/style",
             "*.googleapis.com",
         ),
         "script-src": (
             "'self'",
-            "'unsafe-inline'",
             "*.google.com",
-            "code.jquery.com",
             "https://accounts.google.com/gsi/client",
             "*.googleapis.com",
         ),
