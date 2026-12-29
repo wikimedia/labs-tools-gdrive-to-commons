@@ -42,7 +42,10 @@
         </li>
         {% else %}
         <li class="nav-item">
-          <a class="nav-link" href="{% url 'social:begin' 'mediawiki' %}">Login</a>
+          <form action="{% url 'social:begin' 'mediawiki' %}" method="post" class="d-inline">
+            {% csrf_token %}
+            <button class="nav-link btn btn-link" type="submit">Login</button>
+          </form>
         </li>
         {% endif %}
         <li class="nav-item">
