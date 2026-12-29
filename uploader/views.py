@@ -92,7 +92,7 @@ class FileUploadViewSet(views.APIView):
                 upload_status.update({"status": "SUCCESS", "details": image_info})
                 number_of_files_count += 1
             except Exception as ex:
-                upload_status.update({"status": "ERROR", "details": ex})
+                upload_status.update({"status": "ERROR", "details": str(ex)})
 
             upload_responses.append(upload_status)
 
