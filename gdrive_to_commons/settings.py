@@ -12,6 +12,13 @@ https://docs.djangoproject.com/en/2.2/ref/settings/
 
 import os
 
+try:
+    import pymysql
+
+    pymysql.install_as_MySQLdb()
+except ImportError:
+    pass
+
 
 def env_bool(name, default=False):
     return os.environ.get(name, str(default)).lower() in ("1", "true", "yes", "on")
@@ -34,8 +41,61 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 
-# Local/deployment secrets and overrides (not committed).
-from gdrive_to_commons.local_settings import *  # noqa: E402,F401,F403
+# Local/deployment secrets and overrides (not committed). On Toolforge Build
+# Service, configuration is supplied through environment variables instead.
+try:
+    from gdrive_to_commons.local_settings import *  # noqa: E402,F401,F403
+except ModuleNotFoundError:
+    pass
+
+if "SECRET_KEY" not in globals():
+    SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
+if "GOOGLE_API_DEV_KEY" not in globals():
+    GOOGLE_API_DEV_KEY = os.environ.get("GOOGLE_API_DEV_KEY", "")
+if "GOOGLE_CLIENT_ID" not in globals():
+    GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID", "")
+if "GOOGLE_APP_ID" not in globals():
+    GOOGLE_APP_ID = os.environ.get("GOOGLE_APP_ID", "")
+if "SOCIAL_AUTH_MEDIAWIKI_KEY" not in globals():
+    SOCIAL_AUTH_MEDIAWIKI_KEY = os.environ.get("SOCIAL_AUTH_MEDIAWIKI_KEY", "")
+if "SOCIAL_AUTH_MEDIAWIKI_SECRET" not in globals():
+    SOCIAL_AUTH_MEDIAWIKI_SECRET = os.environ.get("SOCIAL_AUTH_MEDIAWIKI_SECRET", "")
+if "SOCIAL_AUTH_MEDIAWIKI_URL" not in globals():
+    SOCIAL_AUTH_MEDIAWIKI_URL = os.environ.get(
+        "SOCIAL_AUTH_MEDIAWIKI_URL", "https://meta.wikimedia.org/w/index.php"
+    )
+if "SOCIAL_AUTH_MEDIAWIKI_CALLBACK" not in globals():
+    SOCIAL_AUTH_MEDIAWIKI_CALLBACK = os.environ.get(
+        "SOCIAL_AUTH_MEDIAWIKI_CALLBACK", "oob"
+    )
+if "WIKI_URL" not in globals():
+    WIKI_URL = os.environ.get("WIKI_URL", "commons.wikimedia.org")
+if "STATIC_URL_DEPLOYMENT" not in globals():
+    STATIC_URL_DEPLOYMENT = os.environ.get("STATIC_URL_DEPLOYMENT", "/static/")
+if "STATIC_URL" not in globals():
+    STATIC_URL = os.environ.get("STATIC_URL", "/static/")
+if "STATIC_ROOT" not in globals():
+    STATIC_ROOT = os.environ.get("STATIC_ROOT", os.path.join(BASE_DIR, "staticfiles"))
+if "DATABASES" not in globals():
+    db_name = os.environ.get("DJANGO_DB_NAME", "")
+    if db_name:
+        DATABASES = {
+            "default": {
+                "ENGINE": "django.db.backends.mysql",
+                "HOST": os.environ.get("DJANGO_DB_HOST", "tools.db.svc.eqiad.wmflabs"),
+                "NAME": db_name,
+                "USER": os.environ.get("DJANGO_DB_USER", ""),
+                "PASSWORD": os.environ.get("DJANGO_DB_PASSWORD", ""),
+                "OPTIONS": {"charset": "utf8mb4"},
+            }
+        }
+    else:
+        DATABASES = {
+            "default": {
+                "ENGINE": "django.db.backends.sqlite3",
+                "NAME": os.path.join(BASE_DIR, "db.sqlite3"),
+            }
+        }
 
 # Application definition
 
@@ -53,6 +113,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "csp.middleware.CSPMiddleware",

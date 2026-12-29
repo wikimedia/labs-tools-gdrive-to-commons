@@ -1,0 +1,7 @@
+config_version: v1
+components:
+  webservice:
+    component_type: webservice
+    build:
+      repository: https://gerrit.wikimedia.org/r/labs/tools/gdrive-to-commons
+      ref: master

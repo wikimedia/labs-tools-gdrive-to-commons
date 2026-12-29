@@ -8,3 +8,6 @@ google-auth>=2.35
 google-auth-oauthlib>=1.2
 google-auth-httplib2>=0.2
 sentry-sdk>=2.20
+gunicorn>=23.0
+whitenoise>=6.7
+PyMySQL>=1.1
