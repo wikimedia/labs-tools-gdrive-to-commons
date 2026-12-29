@@ -15,7 +15,6 @@ Including another URLconf
 """
 from django.conf import settings
 from django.conf.urls.static import static
-from django.contrib import admin
 from django.urls import path, include
 
 from gdrive_to_commons.views import UserLogoutView, PrivacyPolicyTemplateView
@@ -26,7 +25,6 @@ urlpatterns = [
     path("upload/", UploadPageView.as_view(), name="upload_page"),
     path("privacy-policy/", PrivacyPolicyTemplateView.as_view(), name="privacy_policy"),
     path("logout/", UserLogoutView.as_view(), name="logout"),
-    path("admin/", admin.site.urls),
     path("api-auth/", include("rest_framework.urls")),
     path("oauth/", include("social_django.urls", namespace="social")),
     path("", HomePageView.as_view(), name="home_page"),
