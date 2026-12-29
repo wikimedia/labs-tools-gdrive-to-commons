@@ -68,6 +68,8 @@ if "SOCIAL_AUTH_MEDIAWIKI_CALLBACK" not in globals():
     SOCIAL_AUTH_MEDIAWIKI_CALLBACK = os.environ.get(
         "SOCIAL_AUTH_MEDIAWIKI_CALLBACK", "oob"
     )
+if "TOKEN_ENCRYPTION_KEY" not in globals():
+    TOKEN_ENCRYPTION_KEY = os.environ.get("TOKEN_ENCRYPTION_KEY", "")
 if "WIKI_URL" not in globals():
     WIKI_URL = os.environ.get("WIKI_URL", "commons.wikimedia.org")
 if "STATIC_URL_DEPLOYMENT" not in globals():
@@ -150,7 +152,7 @@ WSGI_APPLICATION = "gdrive_to_commons.wsgi.application"
 # https://docs.djangoproject.com/en/2.2/ref/settings/#auth-password-validators
 
 AUTHENTICATION_BACKENDS = (
-    "social_core.backends.mediawiki.MediaWiki",
+    "gdrive_to_commons.auth.mediawiki_backend.EncryptedMediaWiki",
     "django.contrib.auth.backends.ModelBackend",
 )
 

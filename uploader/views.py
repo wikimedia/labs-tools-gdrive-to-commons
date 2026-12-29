@@ -6,6 +6,7 @@ from rest_framework.authentication import SessionAuthentication
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from gdrive_to_commons.token_crypto import decrypt_access_token
 from uploader.google_drive_service import GoogleDriveService
 from uploader.models import FileUpload
 from uploader.serializers import GooglePhotosUploadInputSerializer
@@ -52,9 +53,11 @@ class FileUploadViewSet(views.APIView):
         google_drive_service = GoogleDriveService(
             access_token=serializer.validated_data.get("token")
         )
-        social_auth = self.request.user.social_auth.get(
-            provider="mediawiki"
-        ).extra_data["access_token"]
+        social_auth = decrypt_access_token(
+            self.request.user.social_auth.get(provider="mediawiki").extra_data[
+                "access_token"
+            ]
+        )
 
         wiki_uploader = WikiUploader(
             access_token=social_auth.get("oauth_token", None),

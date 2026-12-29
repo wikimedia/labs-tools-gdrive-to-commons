@@ -42,13 +42,52 @@ class FileUploadViewSetTest(APITestCase):
     def setUp(self) -> None:
         self.client = APIClient()
 
-        user = User.objects.create(username="username", password="password")
-        UserSocialAuth.objects.create(provider="mediawiki", user=user, uid="123")
-        user.social_auth.get(provider="mediawiki").set_extra_data(
+        self.user = User.objects.create(username="username", password="password")
+        UserSocialAuth.objects.create(provider="mediawiki", user=self.user, uid="123")
+        self.user.social_auth.get(provider="mediawiki").set_extra_data(
             {"access_token": {"oauth_token": "foobar", "oauth_token_secret": "foobar"}}
         )
 
-        self.client.force_authenticate(user)
+        self.client.force_authenticate(self.user)
+
+    @mock.patch("uploader.views.WikiUploader")
+    @mock.patch("uploader.views.GoogleDriveService")
+    @tag("views")
+    def test_encrypted_token_is_decrypted_for_upload(self, MockDrive, MockWiki):
+        from gdrive_to_commons.token_crypto import encrypt_value
+
+        social = self.user.social_auth.get(provider="mediawiki")
+        social.extra_data = {
+            "access_token": encrypt_value(
+                {"oauth_token": "tok", "oauth_token_secret": "sec"}
+            )
+        }
+        social.save(update_fields=["extra_data"])
+        MockWiki.return_value.upload_file.return_value = "IMAGE INFO"
+        MockDrive.return_value.get_download_file_stream.return_value = None
+
+        url = reverse("file_upload")
+        data = {
+            "token": "STRING",
+            "fileList": [
+                {
+                    "name": "STRING",
+                    "id": "STRING",
+                    "date_created": "1970-01-01",
+                    "description": "STRING",
+                    "license": "STRING",
+                    "author": "STRING",
+                    "source": "STRING",
+                    "categories": ["STRING"],
+                    "location": {"latitude": "10", "longitude": "10", "heading": ""},
+                }
+            ],
+        }
+        response = self.client.post(url, data=data, format="json")
+        self.assertEqual(response.status_code, 200)
+        _, kwargs = MockWiki.call_args
+        self.assertEqual(kwargs["access_token"], "tok")
+        self.assertEqual(kwargs["access_secret"], "sec")
 
     @tag("views")
     def test_get_method(self):
