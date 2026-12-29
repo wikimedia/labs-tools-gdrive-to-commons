@@ -228,6 +228,7 @@ CONTENT_SECURITY_POLICY = {
         "default-src": ("'self'", "*.google.com", "*.googleapis.com"),
         "style-src": (
             "'self'",
+            "'unsafe-inline'",
             "https://accounts.google.com/gsi/style",
             "*.googleapis.com",
         ),
