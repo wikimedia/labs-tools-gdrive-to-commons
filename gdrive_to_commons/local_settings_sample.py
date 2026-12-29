@@ -34,13 +34,16 @@ DATABASES = {
 # https://docs.djangoproject.com/en/2.2/howto/static-files/
 STATIC_URL = "/google-drive-photos-to-commons/static/"
 
-from gdrive_to_commons.settings import DEBUG
+# Set DEBUG = True only for local development.
+DEBUG = True
 
-if not DEBUG:
+SENTRY_DSN = os.environ.get("SENTRY_DSN", "")
+
+if not DEBUG and SENTRY_DSN:
     import sentry_sdk
     from sentry_sdk.integrations.django import DjangoIntegration
 
     sentry_sdk.init(
-        dsn="https://<SENTRY_ID>@sentry.io/<SENTRY_PROJECT>",
+        dsn=SENTRY_DSN,
         integrations=[DjangoIntegration()],
     )

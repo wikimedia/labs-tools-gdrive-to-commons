@@ -12,17 +12,30 @@ https://docs.djangoproject.com/en/2.2/ref/settings/
 
 import os
 
+
+def env_bool(name, default=False):
+    return os.environ.get(name, str(default)).lower() in ("1", "true", "yes", "on")
+
+
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/2.2/howto/deployment/checklist/
+# See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = env_bool("DJANGO_DEBUG", False)
 
-ALLOWED_HOSTS = ["tools.wmflabs.org", ".toolforge.org", "*"]
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get(
+        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,.toolforge.org"
+    ).split(",")
+    if host.strip()
+]
 
+# Local/deployment secrets and overrides (not committed).
+from gdrive_to_commons.local_settings import *  # noqa: E402,F401,F403
 
 # Application definition
 
@@ -98,8 +111,6 @@ TIME_ZONE = "UTC"
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
@@ -151,48 +162,65 @@ LOGIN_REDIRECT_URL = "upload_page"
 LOGOUT_REDIRECT_URL = "home_page"
 SOCIAL_AUTH_URL_NAMESPACE = "social"
 
-CSP_DEFAULT_SRC = ("'self'", "*.google.com", "*.googleapis.com")
-CSP_STYLE_SRC = (
-    "'self'",
-    "'unsafe-inline'",
-    "code.jquery.com",
-    "https://accounts.google.com/gsi/style",
-    "*.googleapis.com",
-)
-CSP_SCRIPT_SRC = (
-    "'self'",
-    "'unsafe-inline'",
-    "*.google.com",
-    "code.jquery.com",
-    "https://accounts.google.com/gsi/client",
-    "*.googleapis.com",
-)
-CSP_IMG_SRC = (
-    "'self'",
-    "www.w3.org",
-    "data:",
-    "*.google.com",
-    "*.googleapis.com",
-    "*.googleusercontent.com",
-    "*.wikimedia.org",
-    "*.googleapis.com",
-)
-CSP_FRAME_SRC = (
-    "'self'",
-    "unsafe-inline",
-    "*.google.com",
-    "content.googleapis.com",
-    "accounts.google.com",
-    "https://accounts.google.com/gsi/",
-    "*.googleapis.com",
-)
-
-CSP_FONT_SRC = ("'self'", "'unsafe-inline'", "*.googleapis.com")
-
-CSP_CONNECT_SRC = ("'self'", "*.wikimedia.org", "*.googleapis.com", "*.google.com")
+CONTENT_SECURITY_POLICY = {
+    "DIRECTIVES": {
+        "default-src": ("'self'", "*.google.com", "*.googleapis.com"),
+        "style-src": (
+            "'self'",
+            "'unsafe-inline'",
+            "code.jquery.com",
+            "https://accounts.google.com/gsi/style",
+            "*.googleapis.com",
+        ),
+        "script-src": (
+            "'self'",
+            "'unsafe-inline'",
+            "*.google.com",
+            "code.jquery.com",
+            "https://accounts.google.com/gsi/client",
+            "*.googleapis.com",
+        ),
+        "img-src": (
+            "'self'",
+            "www.w3.org",
+            "data:",
+            "*.google.com",
+            "*.googleapis.com",
+            "*.googleusercontent.com",
+            "*.wikimedia.org",
+        ),
+        "frame-src": (
+            "'self'",
+            "*.google.com",
+            "content.googleapis.com",
+            "accounts.google.com",
+            "https://accounts.google.com/gsi/",
+            "*.googleapis.com",
+        ),
+        "font-src": ("'self'", "*.googleapis.com"),
+        "connect-src": (
+            "'self'",
+            "*.wikimedia.org",
+            "*.googleapis.com",
+            "*.google.com",
+        ),
+        "object-src": ("'none'",),
+        "base-uri": ("'self'",),
+        "frame-ancestors": ("'none'",),
+    }
+}
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups"
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
-from gdrive_to_commons.local_settings import *
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", True)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_SECURE_HSTS_SECONDS", "31536000"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    X_FRAME_OPTIONS = "DENY"
 
 STATICFILES_DIRS = [os.path.join(BASE_DIR, "assets")]

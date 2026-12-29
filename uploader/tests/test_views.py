@@ -43,7 +43,7 @@ class FileUploadViewSetTest(APITestCase):
         self.client = APIClient()
 
         user = User.objects.create(username="username", password="password")
-        UserSocialAuth.objects.create(provider="mediawiki", user=user)
+        UserSocialAuth.objects.create(provider="mediawiki", user=user, uid="123")
         user.social_auth.get(provider="mediawiki").set_extra_data(
             {"access_token": {"oauth_token": "foobar", "oauth_token_secret": "foobar"}}
         )

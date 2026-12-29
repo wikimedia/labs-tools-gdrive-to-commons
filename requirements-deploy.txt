@@ -1,3 +1,2 @@
 -r requirements.txt
-# Deployment on toolforge (only MYSQL available) requires mysql adapters
-mysqlclient==1.4.2.post1
+mysqlclient>=2.2.7

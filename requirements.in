@@ -1,0 +1,10 @@
+Django>=5.2,<6.0
+djangorestframework>=3.16
+django-csp>=4.0
+social-auth-app-django>=5.4
+mwclient>=0.11
+google-api-python-client>=2.150
+google-auth>=2.35
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+sentry-sdk>=2.20
